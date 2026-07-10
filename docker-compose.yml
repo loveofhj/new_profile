@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    image: camtic-new-profile
+    container_name: camtic-new-profile
+    ports:
+      - "9000:8000"
+    environment:
+      PORT: "8000"
+    restart: unless-stopped
