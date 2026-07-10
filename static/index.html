@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAMTIC 신입사원 소개</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+
+  <style>
+    :root {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      --rotate-x: 0deg;
+      --rotate-y: 0deg;
+      --shine-opacity: 0;
+      --holo-opacity: 0.28;
+      --bg: #f5f6f2;
+      --panel: #ffffff;
+      --line: #e7e9e2;
+      --text: #2f3b2f;
+      --point: #617659;
+      --accent: #f28b57;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      background: linear-gradient(180deg, #f8f8f6 0%, #f2f4ef 100%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 28px;
+      padding: 30px 24px;
+    }
+
+    .left-card,
+    .right-card {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(230,233,226,0.9);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(4px);
+    }
+
+    .left-card {
+      border-radius: 30px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 760px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .leaf {
+      position: absolute;
+      opacity: 0.18;
+      pointer-events: none;
+      font-size: 72px;
+      line-height: 1;
+    }
+    .leaf.left-top { left: -10px; top: 30px; }
+    .leaf.right-bottom { right: 16px; bottom: 18px; font-size: 52px; }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #7a8f73;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 auto 20px;
+      width: fit-content;
+      box-shadow: 0 4px 10px rgba(122, 143, 115, 0.18);
+    }
+
+    .profile-wrap { text-align: center; margin-top: 8px; }
+    .scene { width: min(100%, 275px); margin: 0 auto 24px; perspective: 1100px; }
+
+    .photo-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      border-radius: 22px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y)) scale(1.03);
+      transition: transform 0.12s ease-out, box-shadow 0.2s ease;
+      box-shadow: 0 18px 35px rgba(50, 75, 47, 0.24), 0 0 0 2px rgba(255,255,255,0.55);
+      background: #edf1eb;
+    }
+
+    .photo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 7%, rgba(255,255,255,0.08) 18%, transparent 42%);
+      mix-blend-mode: screen;
+      opacity: var(--shine-opacity);
+      transition: opacity 0.15s ease;
+    }
+
+    .photo-card::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      z-index: 2;
+      pointer-events: none;
+      background: repeating-linear-gradient(115deg, rgba(255, 0, 120, 0.25) 0%, rgba(255, 130, 0, 0.22) 12%, rgba(255, 255, 0, 0.25) 24%, rgba(0, 255, 160, 0.22) 36%, rgba(0, 180, 255, 0.24) 48%, rgba(130, 0, 255, 0.24) 60%, rgba(255, 0, 180, 0.25) 72%);
+      background-size: 220% 220%;
+      background-position: var(--mouse-x) var(--mouse-y);
+      mix-blend-mode: color-dodge;
+      opacity: var(--holo-opacity);
+      transform: translateZ(18px) rotate(8deg) scale(1.2);
+      filter: contrast(1.2) saturate(1.4);
+    }
+
+    .photo-card:hover { box-shadow: 0 28px 48px rgba(50, 75, 47, 0.30), 0 0 18px rgba(102,210,255,0.38), 0 0 45px rgba(255,80,200,0.20); }
+    .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; pointer-events: none; user-select: none; }
+    .card-frame { position: absolute; inset: 10px; z-index: 5; pointer-events: none; border-radius: 15px; border: 2px solid rgba(255,255,255,0.55); box-shadow: inset 0 0 14px rgba(255,255,255,0.35), 0 0 12px rgba(255,255,255,0.15); }
+    .card-title { position: absolute; top: 16px; left: 16px; z-index: 6; padding: 7px 10px; border-radius: 999px; background: rgba(0,0,0,0.38); color: white; backdrop-filter: blur(5px); font-size: 11px; font-weight: 800; letter-spacing: 0.7px; }
+    .card-bottom { position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 6; padding: 10px; border-radius: 12px; background: linear-gradient(to right, rgba(0,0,0,0.56), rgba(0,0,0,0.18)); color: white; backdrop-filter: blur(5px); text-align: left; }
+    .card-bottom strong { display:block; font-size: 15px; margin-bottom: 3px; }
+    .card-bottom span { font-size: 11px; opacity: 0.9; }
+    .profile-name { font-size: 46px; font-weight: 900; letter-spacing: -2px; line-height: 1.1; margin: 0; }
+    .profile-name-en { margin-top: 6px; font-size: 20px; color: #6e7f67; }
+    .dept-pill { margin: 20px auto 18px; width: fit-content; padding: 12px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: #5d675a; background: #fafbf9; box-shadow: 0 3px 10px rgba(0,0,0,0.04); }
+    .info-list { display:grid; gap:12px; margin-top:12px; }
+    .info-item { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:14px; background:#fbfcfa; border:1px solid var(--line); color:#374237; font-size:16px; }
+    .info-icon { width:34px; height:34px; border-radius:50%; background:#edf4e9; color:#57704c; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+    .left-divider { height:1px; background:var(--line); margin:24px 0; }
+    .promise-text { font-size:18px; line-height:1.8; color:#5f7056; font-weight:700; text-align:center; white-space:pre-line; }
+    .right-card { border-radius: 26px; padding: 28px 28px 24px; min-height: 760px; position: relative; overflow: hidden; }
+    .corner-deco { position:absolute; right:30px; top:120px; opacity:0.12; font-size:64px; pointer-events:none; }
+    .welcome { color:#e46d39; font-style:italic; font-size:30px; margin-bottom:8px; font-weight:500; }
+    .main-title { font-size:62px; font-weight:900; letter-spacing:-2px; margin:0 0 20px; line-height:1.12; color:#334531; }
+    .tag-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+    .tag { padding:12px 22px; border-radius:999px; background:#f4f5f1; color:#3d453c; font-size:18px; border:1px solid #eceee8; font-weight:600; }
+    .tag.accent { background:linear-gradient(135deg,#f39a63,#ef754c); color:white; border:none; }
+    .quote-box { border:1px solid var(--line); border-radius:22px; background:linear-gradient(180deg,#fdfdfc,#fafbf8); padding:28px 30px; margin-bottom:24px; min-height:140px; display:flex; align-items:center; }
+    .quote-mark { font-size:90px; color:#6d855f; line-height:0.8; margin-right:18px; opacity:0.9; flex-shrink:0; }
+    .quote-text { font-size:38px; font-weight:800; line-height:1.45; color:#3e4d3b; letter-spacing:-1px; }
+    .quote-text .highlight { color:#6c845e; }
+    .summary-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:24px; }
+    .summary-card { border:1px solid var(--line); border-radius:18px; background:#fff; padding:18px 16px; min-height:155px; display:flex; flex-direction:column; transition:transform .18s ease, box-shadow .18s ease; }
+    .summary-card:hover,.qa-card:hover { transform:translateY(-4px); box-shadow:0 10px 24px rgba(0,0,0,.06); }
+    .summary-label { display:flex; align-items:center; gap:8px; color:#68805e; font-weight:800; font-size:17px; margin-bottom:18px; }
+    .summary-icon { width:30px; height:30px; border-radius:50%; background:#eef4ea; display:inline-flex; align-items:center; justify-content:center; font-size:15px; }
+    .summary-value { font-size:22px; font-weight:900; line-height:1.35; word-break:keep-all; }
+    .section-title { display:flex; align-items:center; gap:10px; margin:10px 0 16px; font-size:24px; font-weight:900; color:#374337; }
+    .section-title .bullet { width:34px; height:34px; border-radius:50%; background:#617659; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
+    .qa-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+    .qa-card { border:1px solid var(--line); border-radius:18px; background:#fff; padding:18px 16px 16px; min-height:270px; transition:transform .18s ease, box-shadow .18s ease; }
+    .qa-q { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:900; color:#5f7b51; margin-bottom:12px; line-height:1.4; word-break:keep-all; }
+    .qa-badge { width:34px; height:34px; border-radius:50%; background:#ffefe6; color:#ef7648; display:inline-flex; align-items:center; justify-content:center; font-weight:900; flex-shrink:0; }
+    .qa-a { font-size:17px; line-height:1.75; color:#3f4540; word-break:keep-all; }
+
+    @media (max-width:1280px) { .summary-grid,.qa-grid { grid-template-columns:repeat(3,1fr); } .main-title { font-size:48px; } .quote-text { font-size:30px; } }
+    @media (max-width:980px) { .page { grid-template-columns:1fr; } .left-card,.right-card { min-height:auto; } .summary-grid,.qa-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px) { .page { padding:16px; } .left-card,.right-card { padding:20px 18px; } .scene { width:min(82vw,330px); } .profile-name { font-size:40px; } .profile-name-en { font-size:20px; } .main-title { font-size:34px; } .welcome { font-size:22px; } .quote-box { padding:20px; } .quote-mark { font-size:60px; margin-right:12px; } .quote-text { font-size:22px; } .summary-grid,.qa-grid { grid-template-columns:1fr; } .qa-card { min-height:auto; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <aside class="left-card">
+      <div class="leaf left-top">🌿</div>
+      <div>
+        <div class="badge-top">✦ NEW MEMBER ✦</div>
+        <div class="profile-wrap">
+          <div class="scene">
+            <div class="photo-card" id="photoCard">
+              <img id="photoPreview" class="photo" src="/static/profile.png" alt="신입사원 프로필 사진" />
+              <div class="card-frame"></div>
+              <div class="card-title">PRISM PROFILE</div>
+              <div class="card-bottom"><strong>CAMTIC NEW MEMBER</strong><span>마우스를 움직이면 프리즘 효과가 반응합니다.</span></div>
+            </div>
+          </div>
+          <h2 class="profile-name" id="nameKo">이보혁</h2>
+          <div class="profile-name-en" id="nameEn">Lee bo hyeok</div>
+          <div class="dept-pill" id="department">R&D 복합소재뿌리기술센터 · 주임 연구원</div>
+        </div>
+        <div class="info-list">
+          <div class="info-item"><div class="info-icon">📅</div><div><strong>입사일</strong> : <span id="joinDate">2026.07.01</span></div></div>
+          <div class="info-item"><div class="info-icon">👤</div><div><strong>멘토</strong> : <span id="mentor">박현주 책임</span></div></div>
+          <div class="info-item"><div class="info-icon">📍</div><div><strong>소속</strong> : <span id="team">복합소재뿌리기술센터</span></div></div>
+        </div>
+      </div>
+      <div><div class="left-divider"></div><div class="promise-text" id="promiseText">초심을 잃지 않고
+열심히 하겠습니다!</div></div>
+      <div class="leaf right-bottom">🌿</div>
+    </aside>
+
+    <section class="right-card">
+      <div class="corner-deco">🌱</div>
+      <div class="welcome">Welcome to the CAMTIC !</div>
+      <h1 class="main-title">신규 입사자를 소개합니다</h1>
+      <div class="tag-row" id="tagRow"></div>
+      <div class="quote-box"><div class="quote-mark">“</div><div class="quote-text" id="quoteText"></div></div>
+      <div class="summary-grid" id="summaryGrid"></div>
+      <div class="section-title"><span class="bullet">💡</span><span id="qaTitle">이보혁 주임 Q&A</span></div>
+      <div class="qa-grid" id="qaGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const employeeData = {
+      nameKo: "이보혁",
+      nameEn: "Lee bo hyeok",
+      department: "R&D 복합소재뿌리기술센터 · 주임 연구원",
+      joinDate: "2026.07.01",
+      mentor: "박현주 책임",
+      team: "복합소재뿌리기술센터",
+      promiseText: "초심을 잃지 않고\n열심히 하겠습니다!",
+      quoteText: '강한 책임감과 적극성으로 무장하여 <span class="highlight">신뢰받을 수 있는 일원</span>이 되겠습니다.',
+      tags: ["#잘 부탁드립니다.", "#적응은 걱정마세요!", "#캠틱인", "#저를 지켜봐주세요!"],
+      summary: [
+        { icon: "🎸", label: "취미", value: "기타 연주" },
+        { icon: "🍽️", label: "선호 음식", value: "고기, 단 것" },
+        { icon: "🍾", label: "주량", value: "소주 1병" },
+        { icon: "💬", label: "성격", value: "차분하고 성실한 편" },
+        { icon: "🧠", label: "MBTI", value: "INTP" }
+      ],
+      qas: [
+        { q: "입사 포부는?", a: "다양한 사업과 행사가 활발하게 이루어지고 있는 캠틱에 입사하게 되어 영광입니다. 저의 기량과 능력을 펼쳐 신뢰받을 수 있는 일원이 되고 싶습니다." },
+        { q: "나의 성격은?", a: "평소에는 조용하고 차분한 편이지만, 맡은 일은 끝까지 책임지려는 성향이 있습니다. 새로운 환경에서도 성실하게 배우고 빠르게 적응하려고 합니다." },
+        { q: "첫 회식 때 먹고 싶은 메뉴는?", a: "고기를 먹고 싶습니다. 함께 맛있는 식사를 하며 편하게 이야기 나눌 수 있는 시간이 되면 좋겠습니다." },
+        { q: "취미나 관심사는?", a: "최근에는 기타 연주에 관심이 많습니다. 취미를 통해 꾸준히 집중력과 감성을 키우려고 합니다." },
+        { q: "휴일은 어떻게 보내나요?", a: "주로 집에서 휴식을 취하거나 가벼운 산책을 합니다. 재충전의 시간을 가진 뒤 다시 활기차게 업무에 임하고 싶습니다." }
+      ]
+    };
+
+    document.getElementById("nameKo").textContent = employeeData.nameKo;
+    document.getElementById("nameEn").textContent = employeeData.nameEn;
+    document.getElementById("department").textContent = employeeData.department;
+    document.getElementById("joinDate").textContent = employeeData.joinDate;
+    document.getElementById("mentor").textContent = employeeData.mentor;
+    document.getElementById("team").textContent = employeeData.team;
+    document.getElementById("promiseText").textContent = employeeData.promiseText;
+    document.getElementById("quoteText").innerHTML = employeeData.quoteText;
+    document.getElementById("qaTitle").textContent = `${employeeData.nameKo} 주임 Q&A`;
+
+    employeeData.tags.forEach((tag, index) => {
+      const el = document.createElement("span");
+      el.className = index === employeeData.tags.length - 1 ? "tag accent" : "tag";
+      el.textContent = tag;
+      document.getElementById("tagRow").appendChild(el);
+    });
+
+    employeeData.summary.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "summary-card";
+      card.innerHTML = `<div class="summary-label"><span class="summary-icon">${item.icon}</span><span>${item.label}</span></div><div class="summary-value">${item.value}</div>`;
+      document.getElementById("summaryGrid").appendChild(card);
+    });
+
+    employeeData.qas.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "qa-card";
+      card.innerHTML = `<div class="qa-q"><span class="qa-badge">Q</span><span>${item.q}</span></div><div class="qa-a">${item.a}</div>`;
+      document.getElementById("qaGrid").appendChild(card);
+    });
+
+    const prismCard = document.getElementById("photoCard");
+    const photoPreview = document.getElementById("photoPreview");
+    const fallbackProfile = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='900' viewBox='0 0 600 900'><rect width='100%25' height='100%25' fill='%23eef1eb'/><circle cx='300' cy='300' r='135' fill='%23c9d3c3'/><path d='M70 850c35-230 160-350 230-350s195 120 230 350' fill='%23c9d3c3'/></svg>`;
+    photoPreview.onerror = () => { photoPreview.onerror = null; photoPreview.src = fallbackProfile; };
+
+    function updateCardEffect(clientX, clientY) {
+      const rect = prismCard.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const percentX = Math.min(Math.max((x / rect.width) * 100, 0), 100);
+      const percentY = Math.min(Math.max((y / rect.height) * 100, 0), 100);
+      const rotateY = ((percentX - 50) / 50) * 16;
+      const rotateX = ((50 - percentY) / 50) * 16;
+      prismCard.style.setProperty("--mouse-x", `${percentX}%`);
+      prismCard.style.setProperty("--mouse-y", `${percentY}%`);
+      prismCard.style.setProperty("--rotate-x", `${rotateX}deg`);
+      prismCard.style.setProperty("--rotate-y", `${rotateY}deg`);
+      prismCard.style.setProperty("--shine-opacity", "0.95");
+      const distance = Math.abs(percentX - 50) / 50 + Math.abs(percentY - 50) / 50;
+      prismCard.style.setProperty("--holo-opacity", 0.45 + Math.min(distance * 0.35, 0.35));
+    }
+
+    function resetCardEffect() {
+      prismCard.style.setProperty("--mouse-x", "50%");
+      prismCard.style.setProperty("--mouse-y", "50%");
+      prismCard.style.setProperty("--rotate-x", "0deg");
+      prismCard.style.setProperty("--rotate-y", "0deg");
+      prismCard.style.setProperty("--shine-opacity", "0");
+      prismCard.style.setProperty("--holo-opacity", "0.28");
+    }
+
+    prismCard.addEventListener("mousemove", event => updateCardEffect(event.clientX, event.clientY));
+    prismCard.addEventListener("mouseleave", resetCardEffect);
+    prismCard.addEventListener("touchmove", event => { event.preventDefault(); updateCardEffect(event.touches[0].clientX, event.touches[0].clientY); }, { passive: false });
+    prismCard.addEventListener("touchend", resetCardEffect);
+  </script>
+</body>
+</html>
